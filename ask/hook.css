@@ -25,7 +25,7 @@
   #articleLast { width: 56px; }
 }
 #articleButton:hover { background: var(--button-hover-color); }
-#articleButton[aria-pressed="true"] { background: #2456aa; color: white; }
+#articleButton[aria-pressed="true"] { background: light-dark(#2f56c6, #9ab2ff); color: light-dark(#fff, #141a2e); }
 
 #pdfask-print {
   position: fixed;
@@ -42,53 +42,63 @@
 }
 
 #pdfask-pill {
+  --paper: light-dark(#ffffff, #1c1f27);
+  --desk: light-dark(#f2f4f8, #2b303b);
+  --line: light-dark(#d9dde6, #3a3f4c);
+  --ink: light-dark(#1b2030, #e8eaf0);
+  --soft-ink: light-dark(#5a6275, #a5adbd);
+  --accent: light-dark(#2f56c6, #9ab2ff);
+  --on-accent: light-dark(#ffffff, #141a2e);
   position: fixed;
   z-index: 100000;
   display: flex;
+  flex-wrap: wrap;
+  max-width: calc(100vw - 24px);
   align-items: center;
   gap: 4px;
-  padding: 4px;
-  border-radius: 999px;
-  background: #1f2328;
-  color: #f0f0f0;
-  font: 500 12px/1 system-ui, sans-serif;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 12.5px/1 "Segoe UI Variable Text", system-ui, sans-serif;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 8px 24px rgb(15 20 40 / 0.18);
 }
 #pdfask-pill[hidden] { display: none; }
 #pdfask-pill input {
+  min-width: 0;
+  flex: 1 1 160px;
   width: 240px;
   border: 0;
-  border-radius: 999px;
-  padding: 7px 12px;
-  background: #2c3138;
+  border-radius: 8px;
+  padding: 5px 10px;
+  background: transparent;
   color: inherit;
-  font: 400 13px/1.2 system-ui, sans-serif;
+  font: 400 13.5px/1.6 "Segoe UI Variable Text", system-ui, sans-serif;
   outline: none;
 }
-#pdfask-pill input:focus { box-shadow: 0 0 0 2px #6e8efb inset; }
-#pdfask-pill input::placeholder { color: #9aa1a9; }
+@media (max-width: 580px) {
+  #pdfask-pill input { flex-basis: 100%; }
+}
+#pdfask-pill:focus-within { border-color: var(--accent); }
+#pdfask-pill input::placeholder { color: var(--soft-ink); }
 #pdfask-pill button {
   border: 0;
-  border-radius: 999px;
-  padding: 7px 10px;
-  background: #3a3f46;
+  border-radius: 8px;
+  padding: 9px 11px;
+  background: var(--desk);
   color: inherit;
   font: inherit;
   cursor: pointer;
   user-select: none;
 }
+/* Side chat buttons: only where the panel can open */
+#pdfask-pill:not(.pdfask-side) :is([data-target="excerpt"], [data-target="file"]) { display: none; }
+#pdfask-pill button[data-target="excerpt"] { margin-left: 6px; }
 /* The chat that Enter sends to */
-#pdfask-pill button.pdfask-default { box-shadow: 0 0 0 1px #9aa1a9 inset; }
-#pdfask-pill button:hover { background: #d97757; color: #fff; }
-#pdfask-pill button[data-target="chatgpt"]:hover { background: #10a37f; }
+#pdfask-pill button.pdfask-default { box-shadow: 0 0 0 1.5px var(--accent) inset; }
+#pdfask-pill button:hover { background: var(--accent); color: var(--on-accent); }
+#pdfask-pill button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 /* Keeps the selected text visible while the question box has focus */
 ::highlight(pdfask) { background-color: rgba(64, 128, 255, 0.35); }
-
-@media (prefers-color-scheme: light) {
-  #pdfask-pill { background: #fff; color: #1f2328; border: 1px solid #d0d7de; }
-  #pdfask-pill input { background: #f3f5f7; }
-  #pdfask-pill input::placeholder { color: #6e7781; }
-  #pdfask-pill button { background: #eef1f4; }
-  #pdfask-pill button.pdfask-default { box-shadow: 0 0 0 1px #6e7781 inset; }
-}

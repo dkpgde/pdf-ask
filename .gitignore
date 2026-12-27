@@ -1,3 +1,8 @@
 # PDF.js files the extension doesn't need: source maps and the demo document
 pdfjs/**/*.map
 pdfjs/web/compressed.tracemonkey-pldi-09.pdf
+
+# Side chat helper: installed packages and files written by install.mjs
+node_modules/
+helper/host.bat
+helper/com.pdfask.helper.json

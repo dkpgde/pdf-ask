@@ -1,24 +1,52 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
   <meta charset="utf-8" />
+  <title>PDF Ask</title>
   <style>
-    body { width: 260px; margin: 0; padding: 14px; font: 13px/1.4 system-ui, sans-serif; color: #1f2328; }
-    h1 { font-size: 14px; margin: 0 0 10px; }
-    label { display: flex; gap: 8px; align-items: center; cursor: pointer; }
-    .note { margin-top: 12px; padding: 8px; border-radius: 6px; background: #fff4e5; }
-    .ok { background: #e8f5e9; }
-    button { margin-top: 6px; cursor: pointer; }
-    @media (prefers-color-scheme: dark) {
-      body { background: #1f2328; color: #e6e6e6; }
-      .note { background: #4a3a1a; } .ok { background: #1d3b23; }
+    :root {
+      color-scheme: light dark;
+      --desk: light-dark(#f2f4f8, #2b303b);
+      --ink: light-dark(#1b2030, #e8eaf0);
+      --soft-ink: light-dark(#5a6275, #a5adbd);
+      --accent: light-dark(#2f56c6, #9ab2ff);
+      --on-accent: light-dark(#ffffff, #141a2e);
     }
+    body { width: 270px; margin: 0; padding: 16px; background: light-dark(#ffffff, #1c1f27); color: var(--ink); font: 13.5px/1.45 "Segoe UI Variable Text", system-ui, sans-serif; }
+    h1 { font-size: 15px; margin: 0 0 12px; }
+    label { cursor: pointer; }
+    input { accent-color: var(--accent); }
+    .switch { display: flex; gap: 8px; align-items: center; }
+    .switch input { margin: 0; }
+    .switch + .switch { margin-top: 10px; }
+    #followups-about { margin: 2px 0 0 21px; color: var(--soft-ink); font-size: 12.5px; }
+    fieldset { margin: 14px 0; padding: 0; border: 0; }
+    fieldset div { display: flex; padding: 3px; border-radius: 9px; background: var(--desk); }
+    legend { padding: 0 0 5px; color: var(--soft-ink); }
+    fieldset label { flex: 1; padding: 5px 0; border-radius: 7px; text-align: center; }
+    fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+    fieldset label:has(:checked) { background: var(--accent); color: var(--on-accent); font-weight: 500; }
+    label:has(:focus-visible), button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    #file { color: var(--soft-ink); }
+    #file.off { padding: 10px; border-radius: 9px; background: light-dark(#ffe891, #5e4d14); color: light-dark(#3d3000, #ffeeb5); }
+    button { display: block; margin-top: 8px; padding: 5px 10px; border: 0; border-radius: 7px; background: light-dark(#ffffff, #1c1f27); color: var(--ink); font: inherit; cursor: pointer; }
   </style>
+  <script src="ask/theme.js"></script>
 </head>
 <body>
   <h1>PDF Ask</h1>
-  <label><input type="checkbox" id="enabled" /> Open PDFs in the PDF Ask viewer</label>
-  <div id="file" class="note" hidden></div>
+  <label class="switch"><input type="checkbox" id="enabled" /> Open PDFs in the PDF Ask viewer</label>
+  <label class="switch"><input type="checkbox" id="followups" aria-describedby="followups-about" /> Review excerpt follow-ups</label>
+  <p id="followups-about">Untick to send Excerpt questions straight into a side chat that is already open.</p>
+  <fieldset id="theme">
+    <legend>Theme</legend>
+    <div>
+    <label><input type="radio" name="theme" value="system" />System</label>
+    <label><input type="radio" name="theme" value="light" />Light</label>
+    <label><input type="radio" name="theme" value="dark" />Dark</label>
+    </div>
+  </fieldset>
+  <div id="file" hidden></div>
   <script src="popup.mjs" type="module"></script>
 </body>
 </html>

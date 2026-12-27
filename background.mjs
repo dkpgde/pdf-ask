@@ -34,6 +34,10 @@ function createMenus() {
   chrome.contextMenus.removeAll(() => {
     chrome.contextMenus.create({ id: "claude", title: "Ask Claude about “%s”", contexts: ["selection"] });
     chrome.contextMenus.create({ id: "chatgpt", title: "Ask ChatGPT about “%s”", contexts: ["selection"] });
+    // The side chat needs the viewer.
+    const inViewer = { contexts: ["selection"], documentUrlPatterns: [`${VIEWER}*`] };
+    chrome.contextMenus.create({ id: "excerpt", title: "Side chat: excerpt", ...inViewer });
+    chrome.contextMenus.create({ id: "file", title: "Side chat: whole file", ...inViewer });
   });
 }
 
@@ -47,6 +51,7 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
       return;
     } catch { /* fall through to selection-only */ }
   }
+  if (target === "excerpt" || target === "file") return;
   // Any other page (or the browser's own PDF viewer): selection only.
   const url = askUrl({ target, selection: info.selectionText || "" });
   chrome.tabs.create({ url, index: tab ? tab.index + 1 : undefined, openerTabId: tab?.id });

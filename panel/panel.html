@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; base-uri 'none'; form-action 'none'" />
+  <title>PDF Ask</title>
+  <link rel="stylesheet" href="panel.css" />
+  <script src="../ask/theme.js"></script>
+  <script src="panel.mjs" type="module"></script>
+</head>
+<body>
+  <header>
+    <div class="row">
+      <select id="agent" aria-label="Agent">
+        <option value="claude">Claude Code</option>
+        <option value="codex">Codex</option>
+      </select>
+      <select id="folder" aria-label="Folder" disabled></select>
+      <button id="theme" type="button" class="icon">
+        <svg viewBox="0 0 16 16" aria-hidden="true">
+          <g data-theme="system"><circle cx="8" cy="8" r="5.5" /><path class="solid" d="M8 2.5a5.5 5.5 0 0 1 0 11z" /></g>
+          <g data-theme="light"><circle cx="8" cy="8" r="2.75" /><path d="M8 1v1.5M8 13.5V15M1 8h1.5M13.5 8H15M3.05 3.05l1.06 1.06M11.89 11.89l1.06 1.06M3.05 12.95l1.06-1.06M11.89 4.11l1.06-1.06" /></g>
+          <g data-theme="dark"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" /></g>
+        </svg>
+      </button>
+    </div>
+    <div class="row">
+      <select id="thread" aria-label="Chat" disabled></select>
+      <button id="app" type="button" title="Continue this chat in the Claude desktop app" hidden>Open in app</button>
+      <button id="new" type="button" class="icon" aria-label="New chat" title="New chat">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M3 8h10" /></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div id="log" aria-live="polite"></div>
+    <p id="empty"></p>
+  </main>
+
+  <footer>
+    <div id="working" role="status" hidden><span id="working-text"></span> <button id="stop" type="button">Stop</button></div>
+
+    <form id="review" aria-labelledby="review-title" hidden>
+      <div id="review-head"><strong id="review-title">Review before sending</strong> <span id="review-more"></span></div>
+      <p id="review-about"></p>
+      <textarea id="draft" aria-label="The message that will be sent" aria-describedby="review-about" spellcheck="false"></textarea>
+      <p id="review-status" role="status"></p>
+      <div class="row">
+        <button id="cancel" type="button">Cancel</button>
+        <button id="confirm" class="primary" title="Ctrl+Enter"></button>
+      </div>
+    </form>
+
+    <form id="composer">
+      <textarea id="text" rows="1" placeholder="Ask a question" aria-label="Your message"></textarea>
+      <div class="row">
+        <label id="attach" hidden><input type="checkbox" id="whole" /> Include the whole PDF</label>
+        <button id="send" class="icon primary" aria-label="Send" title="Send (Enter)">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.75 7.25 8 3l4.25 4.25" /></svg>
+        </button>
+      </div>
+    </form>
+
+    <div id="settings" class="row">
+      <select id="model" aria-label="Model"><option value="">Default model</option></select>
+      <select id="effort" aria-label="Effort"><option value="">Default effort</option></select>
+    </div>
+  </footer>
+</body>
+</html>
